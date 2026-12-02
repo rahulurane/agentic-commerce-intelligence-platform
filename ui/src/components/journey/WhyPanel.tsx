@@ -25,20 +25,22 @@ export default function WhyPanel({ result }: Props) {
           <span className="why__quote-label">Decision engine said:</span> {explanation}
         </blockquote>
       )}
-      {why.factors.length > 0 && (
-        <ul className="why__factors" aria-label="Factors">
-          {why.factors.map((f) => (
-            <li key={f} className="badge tone-neutral">
-              {f}
-            </li>
-          ))}
-        </ul>
-      )}
-      {drivers.length > 0 && (
-        <p className="why__drivers">
-          Agents that drove this outcome: <strong>{drivers.join(", ")}</strong>
-        </p>
-      )}
+      <div className="why__meta">
+        {why.factors.length > 0 && (
+          <ul className="why__factors" aria-label="Factors">
+            {why.factors.map((f) => (
+              <li key={f} className="badge tone-neutral">
+                {f}
+              </li>
+            ))}
+          </ul>
+        )}
+        {drivers.length > 0 && (
+          <p className="why__drivers">
+            Agents that drove this outcome: <strong>{drivers.join(", ")}</strong>
+          </p>
+        )}
+      </div>
     </section>
   );
 }

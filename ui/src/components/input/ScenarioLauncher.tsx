@@ -16,8 +16,8 @@ export default function ScenarioLauncher({ onRun, runningName, disabled, lastByK
       <div className="card__head">
         <h2 id="launcher-title">Scenarios</h2>
       </div>
-      <p className="muted" style={{ marginBottom: "var(--space-4)" }}>
-        Each card is a ready-made story. Press Run to send it as a checkout.
+      <p className="muted" style={{ marginBottom: "var(--space-3)" }}>
+        Ready-made stories. Press Run to send one as a checkout.
       </p>
       <div className="scenario-grid">
         {SCENARIOS.map((s) => (
@@ -28,6 +28,7 @@ export default function ScenarioLauncher({ onRun, runningName, disabled, lastByK
             running={runningName === s.name}
             disabled={disabled}
             lastDecision={lastByKey[s.name]}
+            compact
           />
         ))}
       </div>

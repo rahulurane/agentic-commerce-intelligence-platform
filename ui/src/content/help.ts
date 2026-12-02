@@ -24,7 +24,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     title: "How to read this screen",
     kind: "text",
     paragraphs: [
-      "Left: launch a checkout (scenarios, custom form, recent). Right top: the outcome and why. Middle: the decision journey, six steps, open any step to see what happened and how it works. Below: the full trace. Header: connection status, tour, help, theme.",
+      "Left: launch a checkout (scenarios, custom form, recent). Top right: the decision, why it was made and the composite score gauge. Below: all six agent cards with their score, hint and a short reason. At the bottom: Data tabs with the decision journey, the request sent, the raw response, every agent verdict and the stored decision trace, each with a copy button. Header: connection status, tour, Present (a larger, simpler view for projectors), help, theme.",
     ],
   },
   {

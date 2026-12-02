@@ -23,6 +23,10 @@ export interface RunState {
   response: CheckoutResponse | null;
   transaction: TransactionView | null;
   explain: ExplainView | null;
+  /** The stored trace is being fetched. */
+  explainLoading: boolean;
+  /** Fetching the trace failed. Scoped to the trace view; never changes `phase`. */
+  explainError: string | null;
   /** Real client round trip around the POST, in ms. The only timing the UI shows. */
   roundTripMs: number | null;
   /** Index of the next journey stage to reveal during replay. */
@@ -46,6 +50,8 @@ export const initialRunState: RunState = {
   response: null,
   transaction: null,
   explain: null,
+  explainLoading: false,
+  explainError: null,
   roundTripMs: null,
   replayIndex: 0,
   error: null,
@@ -67,7 +73,9 @@ export type RunAction =
   | { type: "select_not_found" }
   | { type: "select_failed"; message: string }
   | { type: "refetch" }
+  | { type: "explain_start" }
   | { type: "explain"; explain: ExplainView | null }
+  | { type: "explain_failed"; message: string }
   | { type: "replay"; index: number };
 
 /** Complete = all six verdicts and nothing flagged partial/degraded; otherwise partial. */
@@ -90,6 +98,8 @@ export function runReducer(state: RunState, action: RunAction): RunState {
         response: null,
         transaction: null,
         explain: null,
+        explainLoading: false,
+        explainError: null,
         roundTripMs: null,
         replayIndex: 0,
         error: null,
@@ -138,6 +148,8 @@ export function runReducer(state: RunState, action: RunAction): RunState {
         notFound: false,
         error: null,
         explain: null,
+        explainLoading: false,
+        explainError: null,
         request: null,
         response: null,
         transaction: null,
@@ -156,8 +168,20 @@ export function runReducer(state: RunState, action: RunAction): RunState {
       return { ...state, loadingHistory: false, phase: "error", error: action.message };
     case "refetch":
       return { ...state, phase: state.response ? "verdicts_pending" : state.phase };
+    case "explain_start":
+      return { ...state, explainLoading: true, explainError: null };
     case "explain":
-      return { ...state, explain: action.explain };
+      if (action.explain && state.activeId && action.explain.transaction_id !== state.activeId) {
+        return state; // a late reply for a transaction that is no longer shown
+      }
+      return {
+        ...state,
+        explain: action.explain,
+        explainLoading: false,
+        explainError: action.explain ? null : "No stored trace yet for this transaction.",
+      };
+    case "explain_failed":
+      return { ...state, explainLoading: false, explainError: action.message };
     case "replay":
       return { ...state, replayIndex: action.index };
     default:
@@ -233,13 +257,15 @@ export function useCheckoutRun() {
   }, []);
 
   const loadExplain = useCallback(async (transactionId: string) => {
+    dispatch({ type: "explain_start" });
     try {
       dispatch({ type: "explain", explain: await getExplain(transactionId) });
     } catch (err) {
+      // Scoped to the trace view: a failed trace fetch must not flip a good result to error.
       if (err instanceof ApiError && err.status === 404) {
         dispatch({ type: "explain", explain: null });
       } else {
-        dispatch({ type: "failed", message: describeError(err) });
+        dispatch({ type: "explain_failed", message: describeError(err) });
       }
     }
   }, []);

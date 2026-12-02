@@ -10,18 +10,30 @@ interface Props {
   disabled: boolean;
   /** The decision returned the last time this scenario ran in this session. */
   lastDecision?: string;
+  /** Slim row for the side panel; the full card is used on the first-run screen. */
+  compact?: boolean;
 }
 
 /** One ready-made story: ready (Run), running (spinner), or done (last decision chip). */
-export default function ScenarioCard({ scenario, onRun, running, disabled, lastDecision }: Props) {
+export default function ScenarioCard({
+  scenario,
+  onRun,
+  running,
+  disabled,
+  lastDecision,
+  compact = false,
+}: Props) {
   return (
-    <article className="scenario-card" aria-busy={running}>
+    <article
+      className={`scenario-card${compact ? " scenario-card--compact" : ""}`}
+      aria-busy={running}
+    >
       <div className="scenario-card__head">
         <Icon name={scenario.icon} />
         <h3>{scenario.label}</h3>
       </div>
-      <p className="scenario-card__story">{scenario.story}</p>
-      <p className="muted">{scenario.demonstrates}</p>
+      {!compact && <p className="scenario-card__story">{scenario.story}</p>}
+      {!compact && <p className="muted">{scenario.demonstrates}</p>}
       <div className="scenario-card__meta">
         <StatusBadge decision={scenario.expected} prefix="Expected" />
         <span>

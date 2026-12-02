@@ -54,19 +54,33 @@ VITE_CHECKOUT_API_URL=http://localhost:8080 npm run dev
 
 - Styles live in `src/styles/`: `brand.css` (the only file with brand colours),
   `tokens.css` (semantic tokens, light and dark), `base.css`, `layout.css`,
-  `components.css`. To re-skin the UI, edit the variables in `brand.css`.
+  `components.css`, `workspace.css` (summary row, agent grid, data tabs, presentation
+  mode). To re-skin the UI, edit the variables in `brand.css`.
 - Logo slot: drop the official logo at `ui/src/assets/brand/logo.svg`. Until it exists
   the header shows a text wordmark (see `src/assets/brand/README.md`).
 - Theme: light by default, with a dark toggle stored in `localStorage` (`acip.theme`).
 - Decision thresholds shown in the UI live only in `src/config/thresholds.ts`. They are
   labelled as defaults and are never used to compute a decision (the backend decides).
 
+## Layout and data visibility
+
+After a run the first screen shows the decision banner, the "Why this decision" summary,
+the composite-score gauge and all six agent cards (3x2 grid) with score, hint, rationale
+and key evidence, with no accordion to open. Below them the **Data** tabs hold the
+decision journey (stepper plus the selected step's detail), the request sent, the raw
+response, the per-agent verdicts and the stored decision trace (fetched automatically; a
+failure is shown in that tab only). **Present** in the header turns on presentation mode
+(larger type, no side panel). Evidence rows are formatted by `src/lib/evidence.ts`:
+model contributions are labelled as such with the raw input shown, and rationale text is
+labelled "auto-generated (offline mode)" when `rationale_source` is `offline`. The UI only
+formats what the API returns; it makes no decisions.
+
 ## Help and tour
 
 - Help guide: the `Help` header button or the `?` key (ignored while typing in a form
   field). `HelpDrawer` is loaded with `React.lazy`, so it builds into its own chunk.
   Copy is in `src/content/{help,glossary,tooltips,tour,stages}.ts`.
-- Guided tour: six steps anchored by `data-tour` attributes, shown once on first load
+- Guided tour: seven steps anchored by `data-tour` attributes, shown once on first load
   (`acip.tour.done` in `localStorage`). Replay it from the header `Tour` button, the
   empty state or the Help guide.
 

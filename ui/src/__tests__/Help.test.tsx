@@ -76,21 +76,21 @@ describe("Help drawer", () => {
 });
 
 describe("Guided tour", () => {
-  it("auto-starts when unset, walks 6 steps, completes and persists", async () => {
+  it("auto-starts when unset, walks 7 steps, completes and persists", async () => {
     stubIdleFetch();
     window.localStorage.removeItem("acip.tour.done");
     const user = userEvent.setup();
     render(<App />);
     const tour = await screen.findByRole("dialog", { name: /guided tour/i }, { timeout: 2000 });
-    expect(tour).toHaveTextContent("Step 1 of 6");
-    for (let i = 2; i <= 6; i++) {
+    expect(tour).toHaveTextContent("Step 1 of 7");
+    for (let i = 2; i <= 7; i++) {
       await user.click(screen.getByRole("button", { name: "Next" }));
       expect(screen.getByRole("dialog", { name: /guided tour/i })).toHaveTextContent(
-        `Step ${i} of 6`,
+        `Step ${i} of 7`,
       );
     }
     await user.click(screen.getByRole("button", { name: "Back" }));
-    expect(screen.getByRole("dialog", { name: /guided tour/i })).toHaveTextContent("Step 5 of 6");
+    expect(screen.getByRole("dialog", { name: /guided tour/i })).toHaveTextContent("Step 6 of 7");
     await user.click(screen.getByRole("button", { name: "Next" }));
     await user.click(screen.getByRole("button", { name: "Done" }));
     expect(screen.queryByRole("dialog", { name: /guided tour/i })).not.toBeInTheDocument();

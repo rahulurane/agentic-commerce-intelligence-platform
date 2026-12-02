@@ -39,7 +39,7 @@ describe("AgentCards", () => {
     render(<AgentCards verdicts={verdicts} phase="partial" degradedAgents={["risk"]} />);
     expect(within(cardFor("Risk")).getByText("Degraded")).toBeInTheDocument();
     expect(within(cardFor("Fraud")).getByText("Degraded")).toBeInTheDocument();
-    expect(within(cardFor("Fraud")).getByText(/Templated explanation/)).toBeInTheDocument();
+    expect(within(cardFor("Fraud")).getAllByText(/Fallback explanation/)[0]).toBeInTheDocument();
   });
 
   it("badges VETO on policy and fraud only, ADVISORY on the other three", () => {
@@ -61,28 +61,82 @@ describe("AgentCards", () => {
     expect(within(cardFor("Risk")).queryByText(/Drove this outcome/)).toBeNull();
   });
 
-  it("shows rationale, confidence and evidence only when the API supplies them", () => {
+  it("shows rationale, evidence in plain terms and the offline label", () => {
     const verdicts: AgentVerdict[] = [
       {
         agent: "risk",
         score: 0.1,
         hint: "APPROVE",
-        rationale: "Long clean history.",
+        rationale: "Risk score 0.10 (low risk).",
+        rationale_source: "offline",
         confidence: 0.9,
-        evidence: [{ signal: "chargebacks", value: 0, weight: 0.3 }],
+        evidence: [
+          {
+            signal: "customer_chargeback_count",
+            value: -1.36,
+            weight: 1,
+            kind: "contribution",
+            raw_value: 0,
+          },
+        ],
       },
       { agent: "fraud", score: 0.2, hint: "APPROVE" },
     ];
     render(<AgentCards verdicts={verdicts} phase="complete" />);
     const risk = within(cardFor("Risk"));
-    expect(risk.getByText("Reported by this agent")).toBeInTheDocument();
-    expect(risk.getByText("Long clean history.")).toBeInTheDocument();
-    expect(risk.getByText(/chargebacks: 0 \(0.3\)/)).toBeInTheDocument();
-    expect(within(cardFor("Fraud")).queryByText("Reported by this agent")).toBeNull();
+    expect(risk.getByText("Risk score 0.10 (low risk).")).toBeInTheDocument();
+    expect(risk.getByText(/Auto-generated \(offline mode\)/)).toBeInTheDocument();
+    expect(risk.getByText("Customer chargebacks")).toBeInTheDocument();
+    expect(risk.getByText("lowers the score")).toBeInTheDocument();
+    // The model contribution is explained in the tooltip, never shown as the count.
+    expect(risk.queryByText(/-1\.36/)).toBeNull();
+    expect(risk.getByText("Customer chargebacks").closest("li")).toHaveAttribute(
+      "title",
+      expect.stringContaining("Model contribution -1.36"),
+    );
+    expect(within(cardFor("Fraud")).queryByText(/Auto-generated/)).toBeNull();
   });
 
-  it("always labels the general description", () => {
+  it("does not label a real LLM rationale as auto-generated", () => {
+    const verdicts: AgentVerdict[] = [
+      {
+        agent: "risk",
+        score: 0.1,
+        hint: "APPROVE",
+        rationale: "Looks fine.",
+        rationale_source: "llm",
+      },
+    ];
+    render(<AgentCards verdicts={verdicts} phase="complete" />);
+    expect(within(cardFor("Risk")).queryByText(/Auto-generated/)).toBeNull();
+    expect(within(cardFor("Risk")).getByText(/AI-written/)).toBeInTheDocument();
+  });
+
+  it("shows the personalization method as a recommendation, not raw text", () => {
+    const verdicts: AgentVerdict[] = [
+      {
+        agent: "checkout_personalization",
+        score: 0,
+        hint: "APPROVE",
+        rationale: "card",
+        rationale_source: "structured",
+        evidence: [{ signal: "card", value: 0.333, weight: 1, kind: "success_rate" }],
+      },
+    ];
+    render(<AgentCards verdicts={verdicts} phase="complete" />);
+    const card = within(cardFor("Personalization"));
+    expect(card.getByText("card", { selector: "strong" })).toBeInTheDocument();
+    expect(card.getByText("33% success")).toBeInTheDocument();
+  });
+
+  it("keeps the general description reachable for every agent", () => {
     render(<AgentCards verdicts={[]} phase="idle" />);
-    expect(screen.getAllByText("General description:")).toHaveLength(6);
+    for (const name of ["Risk", "Fraud", "Routing", "Policy", "Merchant", "Personalization"]) {
+      expect(screen.getByRole("button", { name: `About ${name} agent` })).toBeInTheDocument();
+    }
+    const tips = screen
+      .getAllByRole("tooltip", { hidden: true })
+      .filter((t) => /General description:/.test(t.textContent ?? ""));
+    expect(tips).toHaveLength(6);
   });
 });

@@ -83,7 +83,7 @@ describe("why", () => {
     expect(r.kind).toBe("score_decline");
   });
 
-  it("classifies a low-risk approve and includes the routing note when supplied", () => {
+  it("classifies a low-risk approve and leaves the routing sentence to the routing card", () => {
     const r = why({
       decision: "APPROVE",
       compositeScore: 0.2,
@@ -94,7 +94,8 @@ describe("why", () => {
     expect(r.kind).toBe("low_risk_approve");
     expect(r.body).toContain("processor_a");
     expect(r.body).toContain("processor_b");
-    expect(r.body).toContain("Routing note: A has the best success rate.");
+    // The routing agent's own sentence is shown on its card, not repeated here.
+    expect(r.body).not.toContain("Routing note");
     expect(r.drivers).toEqual(["risk", "fraud", "routing"]);
   });
 

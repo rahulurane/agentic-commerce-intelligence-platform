@@ -86,4 +86,6 @@ Run `make help` for the full list. Common ones:
 - `make logs` — tail aggregated service logs
 
 The stack runs with no cloud credentials: the LLM gateway degrades to a mock provider,
-so agents emit a templated rationale and the decision never blocks on the LLM.
+so agents write a deterministic, human-readable rationale built from their own score and
+evidence (labelled "auto-generated (offline mode)" in the UI) and the decision never blocks
+on the LLM. With a real provider configured the model's text is used unchanged.

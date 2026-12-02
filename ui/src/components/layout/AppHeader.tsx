@@ -8,9 +8,12 @@ import ThemeToggle from "./ThemeToggle";
 interface Props {
   onTour: () => void;
   onHelp: () => void;
+  /** Presentation mode: larger type, less chrome, for projectors. */
+  present: boolean;
+  onPresent: () => void;
 }
 
-export default function AppHeader({ onTour, onHelp }: Props) {
+export default function AppHeader({ onTour, onHelp, present, onPresent }: Props) {
   return (
     <header className="app-header">
       <BrandMark />
@@ -20,9 +23,19 @@ export default function AppHeader({ onTour, onHelp }: Props) {
       </div>
       <div className="app-header__actions">
         <ConnectionStatus />
-        <button type="button" className="btn btn--ghost btn--sm" onClick={onTour}>
+        <button type="button" className="btn btn--ghost btn--sm btn--tour" onClick={onTour}>
           <Icon name="play" size={16} />
-          Tour
+          <span className="btn__text">Tour</span>
+        </button>
+        <button
+          type="button"
+          className={`btn btn--sm${present ? " btn--primary" : " btn--ghost"}`}
+          aria-pressed={present}
+          onClick={onPresent}
+          title="Presentation mode: larger type and less chrome for a projector"
+        >
+          <Icon name="eye" size={16} />
+          <span className="btn__text">{present ? "Exit presentation" : "Present"}</span>
         </button>
         <HelpButton onClick={onHelp} />
         <ThemeToggle />

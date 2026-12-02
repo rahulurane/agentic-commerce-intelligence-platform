@@ -15,7 +15,18 @@ export interface AgentVerdict {
   confidence?: number | null;
   degraded?: boolean | null;
   model_version?: string | null;
-  evidence?: { signal: string; value: unknown; weight?: number | null }[] | null;
+  evidence?: EvidenceItem[] | null;
+  /** "llm" | "offline" | "structured". Absent on older APIs. */
+  rationale_source?: string | null;
+}
+/** One explainability row. `kind` and `raw_value` are additive and absent on older APIs. */
+export interface EvidenceItem {
+  signal: string;
+  value: unknown;
+  weight?: number | null;
+  /** contribution | measure | route_score | rule | success_rate */
+  kind?: string | null;
+  raw_value?: number | null;
 }
 
 /** POST /v1/checkout response body. `verdicts` is ALWAYS empty here — poll the GET. */

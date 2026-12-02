@@ -1,6 +1,6 @@
 // Guided tour copy (plan 5.7). `target` matches a data-tour attribute in the page.
 export interface TourStep {
-  target: "brand" | "launcher" | "journey" | "agents" | "outcome" | "help";
+  target: "brand" | "launcher" | "outcome" | "agents" | "journey" | "data" | "help";
   text: string;
 }
 
@@ -14,16 +14,20 @@ export const TOUR_STEPS: TourStep[] = [
     text: "Start here. Each card is a ready-made story. Press Run on one to send a checkout.",
   },
   {
-    target: "journey",
-    text: "This is the decision journey. Six steps from 'received' to 'recorded'. Open any step to see what happened and how it works.",
+    target: "outcome",
+    text: "After a run, the decision, a plain-English reason and the composite score gauge appear together at the top. Green approves, amber asks for extra verification, red declines. Each also has an icon and a word.",
   },
   {
     target: "agents",
-    text: "Six specialist agents review the same facts in parallel. Cards marked VETO can stop a payment on their own.",
+    text: "All six specialist agents show their score, hint and a short reason here, with no clicking. Cards marked VETO can stop a payment on their own.",
   },
   {
-    target: "outcome",
-    text: "The outcome and a plain-English reason appear here. Green approves, amber asks for extra verification, red declines. Each also has an icon and a word.",
+    target: "journey",
+    text: "The decision journey: six steps from 'received' to 'recorded'. Pick any step to see what happened and how it works.",
+  },
+  {
+    target: "data",
+    text: "The Data tabs show the real request sent, the raw response, every agent verdict and the stored decision trace, each with a copy button. Use Present in the header for a projector view.",
   },
   {
     target: "help",

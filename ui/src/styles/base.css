@@ -6,7 +6,7 @@
 }
 
 html {
-  font-size: clamp(16px, 0.55vw + 11px, 20px);
+  font-size: clamp(13px, 0.26vw + 10.3px, 18px);
   -webkit-text-size-adjust: 100%;
 }
 

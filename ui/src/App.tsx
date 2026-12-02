@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CheckoutRequest } from "./api/types";
 import { scenarioBody, type Scenario } from "./scenarios";
-import { deriveResult } from "./domain/journey";
+import { deriveResult, isReplaying } from "./domain/journey";
 import { useCheckoutRun } from "./state/useCheckoutRun";
 import AppHeader from "./components/layout/AppHeader";
 import ScenarioLauncher from "./components/input/ScenarioLauncher";
@@ -10,8 +10,10 @@ import RecentTransactions from "./components/input/RecentTransactions";
 import EmptyState from "./components/input/EmptyState";
 import OutcomeBanner from "./components/journey/OutcomeBanner";
 import WhyPanel from "./components/journey/WhyPanel";
-import DecisionJourney from "./components/journey/DecisionJourney";
-import TraceView from "./components/journey/TraceView";
+import JourneyPanel from "./components/journey/JourneyPanel";
+import AgentCards from "./components/agents/AgentCards";
+import DataTabs from "./components/data/DataTabs";
+import Icon from "./components/ui/Icon";
 import GuidedTour from "./components/help/GuidedTour";
 import { readStorage, TOUR_DONE_KEY, writeStorage } from "./lib/storage";
 import { useHelpShortcut } from "./lib/useHelpShortcut";
@@ -25,6 +27,7 @@ export default function App() {
 
   const [helpOpen, setHelpOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
+  const [present, setPresent] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
@@ -74,6 +77,27 @@ export default function App() {
   const evaluating = phase === "evaluating";
   const polling = phase === "verdicts_pending";
   const busy = evaluating || polling || state.loadingHistory;
+  const showEmpty = !result && !evaluating && !state.loadingHistory && !state.notFound;
+  const verdictCount = result?.verdicts.length ?? 0;
+  const showPartial =
+    result != null &&
+    !isReplaying(state) &&
+    (phase === "partial" || result.partial || (verdictCount < 6 && phase !== "verdicts_pending"));
+
+  // The stored trace loads on its own once the verdicts have settled.
+  const { explainLoading, explainError } = state;
+  useEffect(() => {
+    if (
+      activeId &&
+      (phase === "complete" || phase === "partial") &&
+      !explain &&
+      !explainLoading &&
+      !explainError &&
+      !state.notFound
+    ) {
+      void loadExplain(activeId);
+    }
+  }, [activeId, phase, explain, explainLoading, explainError, state.notFound, loadExplain]);
 
   function handleScenario(scenario: Scenario) {
     const nonce = Date.now().toString(36);
@@ -94,26 +118,37 @@ export default function App() {
     }
   }
 
+  const launcher = (
+    <ScenarioLauncher
+      onRun={handleScenario}
+      runningName={state.runningKey}
+      disabled={busy}
+      lastByKey={state.lastByKey}
+    />
+  );
   return (
     <>
-      <div className="app" ref={rootRef}>
-        <AppHeader onTour={startTour} onHelp={openHelp} />
+      <div className={`app${present ? " app--present" : ""}`} ref={rootRef}>
+        <AppHeader
+          onTour={startTour}
+          onHelp={openHelp}
+          present={present}
+          onPresent={() => setPresent((p) => !p)}
+        />
         <main className="layout">
-          <div className="col-left">
-            <ScenarioLauncher
-              onRun={handleScenario}
-              runningName={state.runningKey}
-              disabled={busy}
-              lastByKey={state.lastByKey}
-            />
-            <CheckoutForm onSubmit={handleForm} disabled={busy} />
-            <RecentTransactions
-              entries={state.recent}
-              activeId={activeId}
-              onSelect={(id) => void selectRecent(id)}
-            />
-          </div>
+          {!present && (
+            <div className="col-left">
+              {launcher}
+              <CheckoutForm onSubmit={handleForm} disabled={busy} />
+              <RecentTransactions
+                entries={state.recent}
+                activeId={activeId}
+                onSelect={(id) => void selectRecent(id)}
+              />
+            </div>
+          )}
           <div className="col-right">
+            {present && <div className="present-launcher">{launcher}</div>}
             <div className="sr-only" role="status" aria-live="polite">
               {announcement}
             </div>
@@ -126,30 +161,76 @@ export default function App() {
             {state.notFound && (
               <div className="card">No stored record yet for this transaction.</div>
             )}
-            {phase === "idle" && !state.notFound && !state.loadingHistory && (
-              <EmptyState onStartTour={startTour} onOpenHelp={openHelp} />
-            )}
-            <OutcomeBanner
-              phase={phase}
-              loading={state.loadingHistory}
-              result={result}
-              roundTripMs={state.roundTripMs}
-            />
-            {result && result.why.kind !== "pending" && <WhyPanel result={result} />}
-            <DecisionJourney
-              state={state}
-              result={result}
-              onReplayIndex={setReplayIndex}
-              onRetryFetch={() => {
-                if (result) void refetchVerdicts(result.transactionId);
-              }}
-            />
-            {activeId && result && !state.notFound && (
-              <TraceView
-                transactionId={activeId}
-                explain={explain}
-                onLoad={() => void loadExplain(activeId)}
+            {showEmpty ? (
+              <EmptyState
+                onRun={handleScenario}
+                disabled={busy}
+                lastByKey={state.lastByKey}
+                onStartTour={startTour}
+                onOpenHelp={openHelp}
               />
+            ) : (
+              !state.notFound && (
+                <>
+                  <div className="summary-row">
+                    <OutcomeBanner
+                      phase={phase}
+                      loading={state.loadingHistory}
+                      result={result}
+                      roundTripMs={state.roundTripMs}
+                    />
+                    {result && result.why.kind !== "pending" ? (
+                      <WhyPanel result={result} />
+                    ) : (
+                      <section className="card why why--loading" aria-busy="true">
+                        <div className="skeleton skeleton--title" />
+                        <div className="skeleton" />
+                        <div className="skeleton skeleton--short" />
+                      </section>
+                    )}
+                  </div>
+                  <section
+                    className="agents-section"
+                    aria-labelledby="agents-title"
+                    data-tour="agents"
+                  >
+                    <div className="agents-section__head">
+                      <h2 id="agents-title">Six agents, same facts, in parallel</h2>
+                      {showPartial && (
+                        <div className="notice notice--warning" role="status">
+                          <Icon name="alert-triangle" size={16} />
+                          <p>
+                            Some agents did not report in time. The engine used its safe defaults.
+                          </p>
+                          {verdictCount === 0 && state.source === "run" && result && (
+                            <button
+                              type="button"
+                              className="btn btn--sm"
+                              onClick={() => void refetchVerdicts(result.transactionId)}
+                            >
+                              Retry fetch
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                    <AgentCards
+                      verdicts={result?.verdicts ?? []}
+                      phase={state.loadingHistory ? "evaluating" : phase}
+                      degradedAgents={result?.degradedAgents}
+                      drivers={result?.why.drivers}
+                    />
+                  </section>
+                  <DataTabs
+                    state={state}
+                    result={result}
+                    onLoadTrace={() => activeId && void loadExplain(activeId)}
+                    journey={
+                      <JourneyPanel state={state} result={result} onReplayIndex={setReplayIndex} />
+                    }
+                  />
+                </>
+              )
             )}
           </div>
         </main>

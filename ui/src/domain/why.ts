@@ -43,11 +43,6 @@ function verdictFor(verdicts: AgentVerdict[], agent: string): AgentVerdict | und
   return verdicts.find((v) => v.agent === agent);
 }
 
-function routingNote(verdicts: AgentVerdict[]): string | null {
-  const rationale = verdictFor(verdicts, "routing")?.rationale;
-  return rationale && rationale.trim() ? rationale.trim() : null;
-}
-
 export function why(input: WhyInput): WhyResult {
   const decision = (input.decision ?? "").toUpperCase();
   const text = (input.explanation ?? "").toLowerCase();
@@ -149,11 +144,10 @@ export function why(input: WhyInput): WhyResult {
   const routed = input.route ? ` Routed to ${input.route};` : "";
   const failover =
     alts.length > 0 ? ` ${alts.join(", ")} kept as failover.` : " No failover listed.";
-  const note = routingNote(verdicts);
   return make(
     "low_risk_approve",
     "Approved: low risk",
-    `No vetoes fired and the composite score ${composite} is at or below ${APPROVE_MAX}.${routed}${failover}${note ? ` Routing note: ${note}` : ""}`,
+    `No vetoes fired and the composite score ${composite} is at or below ${APPROVE_MAX}.${routed}${failover}`,
     ["risk", "fraud", "routing"],
   );
 }

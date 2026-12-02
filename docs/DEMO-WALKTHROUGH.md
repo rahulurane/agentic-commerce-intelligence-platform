@@ -186,8 +186,23 @@ thin React front end over the same `checkout-api`:
 - It then polls `GET /v1/transactions/{id}` and fills in the **six agent verdict cards**
   (risk, fraud, routing, policy, merchant, checkout-personalization), tolerating the
   brief window where the agents are still committing.
+- Everything is on the first screen after a run (1440x900 and up, no scrolling): the
+  decision banner, the **why this decision** summary, the composite-score gauge and all
+  **six agent cards** in a 3x2 grid with score, hint, a short rationale and key evidence.
+  Rationales are auto-generated from each agent's real score and evidence when there are
+  no cloud credentials, and the card says so ("auto-generated (offline mode)").
+- A **Data** area with tabs sits right below: *Decision journey* (a six-step stepper;
+  pick a step to read what happened), *Request sent*, *Raw response*, *Agent verdicts*
+  (rationale and evidence in plain terms) and *Decision trace* (loaded automatically).
+  Every JSON view has a copy button.
+- **Present** in the header switches to presentation mode (larger type, side panel and
+  extra chrome hidden, scenario buttons kept) for a projector.
 - A **custom checkout** form and a **recent transactions** list (with click-through to
-  re-inspect) and a **decision trace / explain** view round it out.
+  re-inspect) round it out.
+- Evidence numbers are explained: a risk row shows the raw input (for example
+  "Customer chargebacks 0") and the effect on the score ("lowers the score"); the
+  model contribution is in the tooltip. The first-run screen shows the architecture and
+  what each scenario demonstrates.
 
 This is the most leadership-friendly way to walk the five scenarios — the colored
 banner and the agent cards make the "six specialists in parallel" story visual. The
