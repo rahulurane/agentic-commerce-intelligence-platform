@@ -83,7 +83,7 @@ class PostgresReadModel:
 
         verdict_columns = (
             "agent, score, decision_hint, rationale, confidence, degraded, "
-            "model_version, evidence"
+            "model_version, evidence, rationale_source"
             if extended
             else "agent, score, decision_hint"
         )
@@ -148,6 +148,7 @@ def _verdicts_list(verdicts: list[Any]) -> list[dict[str, Any]]:
             "degraded": row.get("degraded"),
             "model_version": row.get("model_version"),
             "evidence": _evidence_list(row.get("evidence")),
+            "rationale_source": row.get("rationale_source"),
         }
         for row in verdicts
     ]

@@ -65,6 +65,7 @@ _SCHEMA_STATEMENTS: tuple[str, ...] = (
     "ALTER TABLE agent_verdicts ADD COLUMN IF NOT EXISTS degraded BOOLEAN",
     "ALTER TABLE agent_verdicts ADD COLUMN IF NOT EXISTS model_version TEXT",
     "ALTER TABLE agent_verdicts ADD COLUMN IF NOT EXISTS evidence JSONB",
+    "ALTER TABLE agent_verdicts ADD COLUMN IF NOT EXISTS rationale_source TEXT",
     """
     CREATE TABLE IF NOT EXISTS event_journal (
         event_id TEXT PRIMARY KEY,

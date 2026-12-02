@@ -66,7 +66,9 @@ def build_score_fn(settings: Settings) -> ScoreFn:
     def _score(representation: SharedRepresentation, signals: dict[str, Any]) -> ScoreResult:
         violated = evaluate_rules(representation, settings)
         if violated:
-            evidence = [Evidence(signal=rule, value=1.0, weight=1.0) for rule in violated]
+            evidence = [
+                Evidence(signal=rule, value=1.0, weight=1.0, kind="rule") for rule in violated
+            ]
             return ScoreResult(
                 score=1.0,
                 decision_hint=DecisionHint.DECLINE,

@@ -172,5 +172,6 @@ def test_llm_failure_yields_degraded_verdict(monkeypatch: pytest.MonkeyPatch) ->
     verdict = runner.run_once(_evaluate_envelope())
 
     assert verdict.degraded is True
-    assert "templated" in verdict.rationale
+    assert "templated" not in verdict.rationale
+    assert verdict.rationale_source == "offline"
     assert verdict.decision_hint is DecisionHint.CHALLENGE

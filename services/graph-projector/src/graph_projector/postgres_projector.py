@@ -161,13 +161,13 @@ class PostgresProjector:
         payload = AgentVerdictProducedPayload.model_validate(envelope.payload)
         cur.execute(
             "INSERT INTO agent_verdicts (transaction_id, agent, score, decision_hint, "
-            "  rationale, confidence, degraded, model_version, evidence) "
-            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s) "
+            "  rationale, confidence, degraded, model_version, evidence, rationale_source) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) "
             "ON CONFLICT (transaction_id, agent) DO UPDATE SET "
             "  score = EXCLUDED.score, decision_hint = EXCLUDED.decision_hint, "
             "  rationale = EXCLUDED.rationale, confidence = EXCLUDED.confidence, "
             "  degraded = EXCLUDED.degraded, model_version = EXCLUDED.model_version, "
-            "  evidence = EXCLUDED.evidence",
+            "  evidence = EXCLUDED.evidence, rationale_source = EXCLUDED.rationale_source",
             (
                 envelope.transaction_id,
                 payload.agent.value,
@@ -178,6 +178,7 @@ class PostgresProjector:
                 payload.verdict.degraded,
                 payload.verdict.model_version,
                 json.dumps([e.model_dump(mode="json") for e in payload.verdict.evidence]),
+                payload.verdict.rationale_source,
             ),
         )
 

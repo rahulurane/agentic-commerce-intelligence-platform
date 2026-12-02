@@ -93,7 +93,13 @@ def build_score_fn(client: MlScoringClient, settings: Settings) -> ScoreFn:
         trace_id = str(signals.get("trace_id", representation.transaction_id))
         response = client.score(_MODEL, _ordered_features(representation), trace_id)
         evidence = [
-            Evidence(signal=name, value=contribution, weight=1.0)
+            Evidence(
+                signal=name,
+                value=contribution,
+                weight=1.0,
+                kind="contribution",
+                raw_value=float(representation.features.get(name, 0.0)),
+            )
             for name, contribution in response.top_features
         ]
         return ScoreResult(

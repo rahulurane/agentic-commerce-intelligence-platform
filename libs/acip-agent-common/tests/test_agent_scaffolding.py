@@ -155,6 +155,7 @@ def test_graph_produces_verdict_from_injected_score_fn(
     assert result.verdict.model_version == "test-1"
     assert result.verdict.rationale == "clean shopper, low risk"
     assert result.verdict.degraded is False
+    assert result.verdict.rationale_source == "llm"
     assert result.verdict.evidence[0].signal == "amount"
 
 
@@ -234,4 +235,5 @@ def test_graph_degraded_rationale_sets_verdict_degraded(
         trace_id="trace_1",
     )
     assert result.verdict.degraded is True
-    assert "templated" in result.verdict.rationale
+    assert "templated" not in result.verdict.rationale
+    assert result.verdict.rationale_source == "offline"

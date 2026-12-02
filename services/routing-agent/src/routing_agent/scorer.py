@@ -106,7 +106,8 @@ def build_score_fn(settings: Settings) -> ScoreFn:
     def _score(representation: SharedRepresentation, signals: dict[str, Any]) -> ScoreResult:
         ranked = score_routes(representation.candidate_routes)
         evidence = [
-            Evidence(signal=route.processor, value=route.score, weight=1.0) for route in ranked
+            Evidence(signal=route.processor, value=route.score, weight=1.0, kind="route_score")
+            for route in ranked
         ]
         chosen_score = ranked[0].score if ranked else 0.0
         return ScoreResult(

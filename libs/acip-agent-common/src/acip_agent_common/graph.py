@@ -29,6 +29,7 @@ from typing import Any, TypedDict, cast
 
 from langgraph.graph import END, START, StateGraph
 
+from acip_agent_common.offline_rationale import build_offline_rationale
 from acip_agent_common.rationale import llm_rationale
 from acip_common.config import Settings
 from acip_common.schemas import (
@@ -88,6 +89,7 @@ class AgentGraphState(TypedDict, total=False):
     evidence: list[dict[str, Any]]
     rationale_override: str | None
     rationale: str
+    rationale_source: str
     degraded: bool
     verdict: dict[str, Any]
 
@@ -153,7 +155,21 @@ def _reason_node(state: AgentGraphState, config: dict[str, Any]) -> dict[str, An
         prompt=prompt,
         trace_id=state.get("trace_id", ""),
     )
-    return {"rationale": result.text, "degraded": result.degraded}
+    # A real provider's text is used as-is. When no real LLM answered (gateway mock
+    # provider, or the call failed) build a deterministic sentence from the verdict's
+    # own score/evidence/representation instead of the robotic template.
+    if result.degraded or result.provider == "mock":
+        representation = SharedRepresentation.model_validate(state["representation"])
+        text = build_offline_rationale(
+            agent=agent,
+            score=float(state.get("agent_score", 0.0)),
+            hint=str(state.get("decision_hint", "")),
+            evidence=state.get("evidence", []),
+            representation=representation,
+            settings=settings,
+        )
+        return {"rationale": text, "rationale_source": "offline", "degraded": result.degraded}
+    return {"rationale": result.text, "rationale_source": "llm", "degraded": result.degraded}
 
 
 def _assemble_verdict_node(state: AgentGraphState, config: dict[str, Any]) -> dict[str, Any]:
@@ -162,6 +178,7 @@ def _assemble_verdict_node(state: AgentGraphState, config: dict[str, Any]) -> di
     # downstream aggregator reads; it takes precedence over the LLM/templated rationale.
     override = state.get("rationale_override")
     rationale = override if override else state.get("rationale", "")
+    source = "structured" if override else state.get("rationale_source")
     verdict = Verdict(
         decision_hint=DecisionHint(state["decision_hint"]),
         score=state["agent_score"],
@@ -170,6 +187,7 @@ def _assemble_verdict_node(state: AgentGraphState, config: dict[str, Any]) -> di
         evidence=[Evidence.model_validate(e) for e in state.get("evidence", [])],
         model_version=state["model_version"],
         degraded=state.get("degraded", False),
+        rationale_source=source,
     )
     return {"verdict": verdict.model_dump(mode="json")}
 

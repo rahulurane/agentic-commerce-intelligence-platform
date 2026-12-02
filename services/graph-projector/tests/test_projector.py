@@ -158,6 +158,7 @@ class _FakeCursor:
                 "degraded": params[6],
                 "model_version": params[7],
                 "evidence": params[8],
+                "rationale_source": params[9],
             }
         elif normalized.startswith("UPDATE transactions"):
             # UPDATE ... WHERE id = <last param>.
@@ -346,7 +347,8 @@ def test_postgres_persists_verdict_rationale_and_evidence(monkeypatch: Any) -> N
     payload: dict[str, Any] = dict(envelope.payload)
     payload["verdict"] = {
         **payload["verdict"],
-        "evidence": [{"signal": "velocity", "value": 1.0, "weight": 0.5}],
+        "evidence": [{"signal": "velocity", "value": 1.0, "weight": 0.5, "raw_value": 3.0}],
+        "rationale_source": "offline",
     }
     envelope = envelope.model_copy(update={"payload": payload})
 
@@ -359,7 +361,10 @@ def test_postgres_persists_verdict_rationale_and_evidence(monkeypatch: Any) -> N
     assert row["confidence"] == 0.9
     assert row["degraded"] is False
     assert row["model_version"] == "risk-1"
-    assert json.loads(row["evidence"]) == [{"signal": "velocity", "value": 1.0, "weight": 0.5}]
+    assert json.loads(row["evidence"]) == [
+        {"signal": "velocity", "value": 1.0, "weight": 0.5, "kind": None, "raw_value": 3.0}
+    ]
+    assert row["rationale_source"] == "offline"
 
 
 # --------------------------------------------------------------------------- #

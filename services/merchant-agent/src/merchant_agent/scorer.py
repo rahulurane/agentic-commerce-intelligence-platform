@@ -45,7 +45,9 @@ def build_score_fn(settings: Settings) -> ScoreFn:
                 score=0.0,
                 decision_hint=DecisionHint.CHALLENGE,
                 model_version=_MODEL_VERSION,
-                evidence=[Evidence(signal=_FORCE_CHALLENGE_SIGNAL, value=1.0, weight=1.0)],
+                evidence=[
+                    Evidence(signal=_FORCE_CHALLENGE_SIGNAL, value=1.0, weight=1.0, kind="rule")
+                ],
             )
         return ScoreResult(
             score=0.0,

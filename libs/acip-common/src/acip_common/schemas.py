@@ -131,6 +131,13 @@ class Evidence(_Strict):
     signal: str
     value: float
     weight: float
+    # Additive explainability (backwards-compatible; ``None`` on older producers).
+    # ``kind`` says what ``value`` is: ``contribution`` (model log-odds contribution,
+    # may be negative), ``measure`` (a raw count/amount), ``route_score``, ``rule``
+    # (1.0 = rule fired) or ``success_rate``. ``raw_value`` is the human-meaningful
+    # raw input from the shared representation behind a ``contribution`` row.
+    kind: str | None = None
+    raw_value: float | None = None
 
 
 class Verdict(_Strict):
@@ -143,6 +150,10 @@ class Verdict(_Strict):
     evidence: list[Evidence] = Field(default_factory=list)
     model_version: str
     degraded: bool = False
+    # Additive: where ``rationale`` came from. ``llm`` = a real provider wrote it,
+    # ``offline`` = built deterministically from the verdict's own score/evidence
+    # (no cloud credentials), ``structured`` = a machine value (e.g. a method name).
+    rationale_source: str | None = None
 
 
 # --------------------------------------------------------------------------- #

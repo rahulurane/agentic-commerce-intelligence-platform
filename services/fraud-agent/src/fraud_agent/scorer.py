@@ -148,8 +148,20 @@ def build_score_fn(client: MlScoringClient, settings: Settings) -> ScoreFn:
         score = max(response.score, graph)
 
         evidence = [
-            Evidence(signal="shared_device_ring_size", value=ring_size, weight=1.0),
-            Evidence(signal="velocity_1h", value=velocity, weight=_VELOCITY_WEIGHT),
+            Evidence(
+                signal="shared_device_ring_size",
+                value=ring_size,
+                weight=1.0,
+                kind="measure",
+                raw_value=ring_size,
+            ),
+            Evidence(
+                signal="velocity_1h",
+                value=velocity,
+                weight=_VELOCITY_WEIGHT,
+                kind="measure",
+                raw_value=velocity,
+            ),
         ]
         return ScoreResult(
             score=score,

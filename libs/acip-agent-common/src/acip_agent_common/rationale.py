@@ -30,6 +30,9 @@ class RationaleResult:
 
     text: str
     degraded: bool
+    # The gateway provider that wrote ``text`` (``mock``, ``gemini`` ...); ``None`` for
+    # the templated fallback where no provider answered.
+    provider: str | None = None
 
 
 def _templated(system: str, prompt: str) -> str:
@@ -59,10 +62,14 @@ def llm_rationale(
         with httpx.Client(timeout=_LLM_TIMEOUT_SECONDS) as client:
             resp = client.post(url, json=body)
             resp.raise_for_status()
-            text = resp.json().get("text")
+            body_json = resp.json()
+            text = body_json.get("text")
+            provider = body_json.get("provider")
         if not text:
             return RationaleResult(text=_templated(system, prompt), degraded=True)
-        return RationaleResult(text=str(text), degraded=False)
+        return RationaleResult(
+            text=str(text), degraded=False, provider=str(provider) if provider else None
+        )
     except Exception:
         # Any failure degrades to the templated rationale — the agent must not block.
         return RationaleResult(text=_templated(system, prompt), degraded=True)

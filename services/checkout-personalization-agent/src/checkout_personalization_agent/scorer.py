@@ -62,7 +62,10 @@ def build_score_fn(settings: Settings) -> ScoreFn:
 
     def _score(representation: SharedRepresentation, signals: dict[str, Any]) -> ScoreResult:
         ranked = rank_methods(representation)
-        evidence = [Evidence(signal=m.method, value=m.success_rate, weight=1.0) for m in ranked]
+        evidence = [
+            Evidence(signal=m.method, value=m.success_rate, weight=1.0, kind="success_rate")
+            for m in ranked
+        ]
         recommended = ranked[0].method if ranked else ""
         confidence = ranked[0].success_rate if ranked else 0.0
         return ScoreResult(

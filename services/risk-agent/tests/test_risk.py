@@ -149,6 +149,10 @@ def test_scorer_maps_clean_shopper_to_low_risk_approve() -> None:
     assert result.score == pytest.approx(0.08)
     assert result.model_version == "risk-xgb-test"
     assert result.evidence[0].signal == "amount_zscore"
+    # Additive explainability: contribution rows carry the raw representation value.
+    assert result.evidence[0].kind == "contribution"
+    assert result.evidence[0].raw_value == pytest.approx(0.1)
+    assert result.evidence[1].raw_value == pytest.approx(0.0)
 
 
 def test_run_once_publishes_then_commit_order(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -189,5 +193,6 @@ def test_llm_failure_yields_degraded_verdict(monkeypatch: pytest.MonkeyPatch) ->
     verdict = runner.run_once(_evaluate_envelope())
 
     assert verdict.degraded is True
-    assert "templated" in verdict.rationale
+    assert "templated" not in verdict.rationale
+    assert verdict.rationale_source == "offline"
     assert verdict.decision_hint is DecisionHint.APPROVE
