@@ -31,6 +31,9 @@ from __future__ import annotations
 
 import os
 import sys
+import time
+import uuid
+from collections.abc import Callable
 from typing import Any
 
 import httpx
@@ -38,6 +41,14 @@ import httpx
 # ``scripts/demo.py`` is run as a top-level script (``uv run python scripts/demo.py``),
 # so its own directory is on ``sys.path`` and the sibling seed module imports directly.
 from seed import SCENARIOS, Scenario
+
+# Warm-up gate: a throwaway checkout (own customer + fresh idempotency key per attempt, so
+# it never touches the five scenarios' state) is retried until every agent verdict arrives
+# inside the decision deadline. That proves the agent / orchestrator consumers have joined
+# their Kafka consumer groups and ml-scoring is warm. A fresh Redpanda can take ~40s.
+_WARMUP_TIMEOUT_S = float(os.environ.get("WARMUP_TIMEOUT_S", "120"))
+_WARMUP_INTERVAL_S = 2.0
+_NOT_READY_HINT = "risk/fraud verdict missing - agents not ready?"
 
 # The degraded preferred route seeded for unhealthy_preferred_route; the routing agent
 # must pick a healthier alternate, so the chosen route must NOT be this one.
@@ -69,10 +80,50 @@ def _request_body(scenario: Scenario) -> dict[str, Any]:
     }
 
 
+def _warmup_body() -> dict[str, Any]:
+    """Body for a throwaway warm-up checkout (not one of the five scenarios' keys)."""
+    return {
+        "merchant_id": "mrc_demo",
+        "customer_id": "cus_warmup",
+        "amount": 10.0,
+        "currency": "INR",
+        "payment_method": {"type": "upi", "token": "tok_warmup"},
+        "context": {"ip": "203.0.113.9", "user_agent": "acip-warmup/1.0"},
+        "idempotency_key": f"idem_warmup_{uuid.uuid4().hex}",
+    }
+
+
+def wait_until_ready(
+    client: httpx.Client,
+    base_url: str,
+    timeout_s: float = _WARMUP_TIMEOUT_S,
+    interval_s: float = _WARMUP_INTERVAL_S,
+    sleep: Callable[[float], None] = time.sleep,
+    clock: Callable[[], float] = time.monotonic,
+) -> bool:
+    """Poll warm-up checkouts until one returns ``partial=false`` or ``timeout_s`` elapses."""
+    deadline = clock() + timeout_s
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            resp = client.post(f"{base_url}/v1/checkout", json=_warmup_body())
+            if resp.status_code == 200 and resp.json().get("partial") is False:
+                print(f"warm-up: all agent verdicts arrived (attempt {attempt})")
+                return True
+        except httpx.HTTPError:
+            pass
+        if clock() >= deadline:
+            return False
+        sleep(interval_s)
+
+
 def _check_scenario(scenario: Scenario, decision: dict[str, Any]) -> list[str]:
     """Return a list of failure messages for a scenario's decision (empty == pass)."""
     failures: list[str] = []
     got = decision.get("decision")
+    if decision.get("partial"):
+        failures.append(_NOT_READY_HINT)
     if got != scenario.expected_decision:
         failures.append(
             f"decision {got!r} != expected {scenario.expected_decision!r}",
@@ -117,6 +168,14 @@ def main() -> int:
     any_failed = False
 
     with httpx.Client(timeout=30.0) as client:
+        print(f"warm-up: waiting up to {_WARMUP_TIMEOUT_S:.0f}s for all agents to answer...")
+        if not wait_until_ready(client, base_url):
+            print(
+                f"demo FAILED: stack not ready after {_WARMUP_TIMEOUT_S:.0f}s "
+                f"({_NOT_READY_HINT}). Check agent logs and consumer groups.",
+                file=sys.stderr,
+            )
+            return 1
         for scenario in SCENARIOS:
             failures = _run_scenario(client, base_url, scenario)
             any_failed = any_failed or bool(failures)

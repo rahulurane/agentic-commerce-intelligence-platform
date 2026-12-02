@@ -343,7 +343,7 @@ def test_postgres_persists_verdict_rationale_and_evidence(monkeypatch: Any) -> N
     projector = PostgresProjector("postgresql://x")
 
     envelope = _verdict()
-    payload = dict(envelope.payload)
+    payload: dict[str, Any] = dict(envelope.payload)
     payload["verdict"] = {
         **payload["verdict"],
         "evidence": [{"signal": "velocity", "value": 1.0, "weight": 0.5}],

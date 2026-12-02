@@ -106,10 +106,8 @@ until curl -fsS "${CHECKOUT_URL}/healthz" >/dev/null 2>&1; do
 done
 echo "  checkout-api: ok"
 
-# Give the agent consumers a moment to join their consumer groups so the first
-# transactions are evaluated by the full set of agents.
-echo "Giving the agent consumers a few seconds to join their groups..."
-sleep 8
+# Consumer-group join time varies (tens of seconds on a fresh broker), so no fixed sleep:
+# scripts/demo.py gates on a warm-up checkout that must return all agent verdicts.
 
 # --- 6. seed ---------------------------------------------------------------- #
 say "Seeding Neo4j + Postgres with the demo scenarios"
