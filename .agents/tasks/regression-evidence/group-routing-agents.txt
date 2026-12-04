@@ -1,0 +1,9 @@
+GROUP        routing-agents
+COORDINATOR  0
+STATE        Stable
+BALANCER     range
+MEMBERS      1
+TOTAL-LAG    0
+
+TOPIC         PARTITION  CURRENT-OFFSET  LOG-START-OFFSET  LOG-END-OFFSET  LAG   MEMBER-ID                                     CLIENT-ID  HOST
+txn.evaluate  0          92              87                92              0     rdkafka-a9fb942f-d364-4c09-ac28-44bedbd16b35  rdkafka    172.19.0.17

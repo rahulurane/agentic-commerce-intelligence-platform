@@ -1,0 +1,9 @@
+GROUP        commerce-orchestrator-verdicts
+COORDINATOR  0
+STATE        Empty
+BALANCER     
+MEMBERS      0
+TOTAL-LAG    30
+
+TOPIC           PARTITION  CURRENT-OFFSET  LOG-START-OFFSET  LOG-END-OFFSET  LAG   MEMBER-ID  CLIENT-ID  HOST
+agent.verdicts  0          522             522               552             30                          

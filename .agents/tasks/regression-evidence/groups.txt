@@ -1,0 +1,9 @@
+BROKER  GROUP                            STATE
+0       checkout_personalization-agents  Stable
+0       commerce-orchestrator-verdicts   Empty
+0       fraud-agents                     Stable
+0       graph-projector                  Stable
+0       merchant-agents                  Stable
+0       policy-agents                    Stable
+0       risk-agents                      Stable
+0       routing-agents                   Stable

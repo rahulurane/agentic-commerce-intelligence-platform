@@ -1,0 +1,20 @@
+acip-checkout-api  | INFO:     Started server process [1]
+acip-checkout-api  | INFO:     Waiting for application startup.
+acip-checkout-api  | INFO:     Application startup complete.
+acip-checkout-api  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+acip-checkout-api  | INFO:     172.19.0.1:65194 - "GET /healthz HTTP/1.1" 200 OK
+acip-checkout-api  | {"timestamp": "2026-12-02T10:07:35.748976+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://commerce-orchestrator:8000/internal/evaluate \"HTTP/1.1 200 OK\"", "trace_id": "2f34a064-9214-4dcd-b725-ff3985bfef7f"}
+acip-checkout-api  | {"timestamp": "2026-12-02T10:07:35.749339+00:00", "level": "INFO", "logger": "checkout_api", "message": "checkout decided", "trace_id": "2f34a064-9214-4dcd-b725-ff3985bfef7f", "transaction_id": "txn_949aa06e4b524257", "decision": "CHALLENGE"}
+acip-checkout-api  | INFO:     172.19.0.1:60822 - "POST /v1/checkout HTTP/1.1" 200 OK
+acip-checkout-api  | {"timestamp": "2026-12-02T10:07:36.829825+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://commerce-orchestrator:8000/internal/evaluate \"HTTP/1.1 200 OK\"", "trace_id": "73937484-8623-492c-983f-646b1e2c07d6"}
+acip-checkout-api  | {"timestamp": "2026-12-02T10:07:36.830405+00:00", "level": "INFO", "logger": "checkout_api", "message": "checkout decided", "trace_id": "73937484-8623-492c-983f-646b1e2c07d6", "transaction_id": "txn_76f7e1a84727428e", "decision": "CHALLENGE"}
+acip-checkout-api  | INFO:     172.19.0.1:60822 - "POST /v1/checkout HTTP/1.1" 200 OK
+acip-checkout-api  | {"timestamp": "2026-12-02T10:07:37.991831+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://commerce-orchestrator:8000/internal/evaluate \"HTTP/1.1 200 OK\"", "trace_id": "31c2cb49-2e2e-4784-a4cd-47e951a7ce27"}
+acip-checkout-api  | {"timestamp": "2026-12-02T10:07:37.992297+00:00", "level": "INFO", "logger": "checkout_api", "message": "checkout decided", "trace_id": "31c2cb49-2e2e-4784-a4cd-47e951a7ce27", "transaction_id": "txn_b1b5d4e66a2b4bd3", "decision": "CHALLENGE"}
+acip-checkout-api  | INFO:     172.19.0.1:60822 - "POST /v1/checkout HTTP/1.1" 200 OK
+acip-checkout-api  | {"timestamp": "2026-12-02T10:07:39.082233+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://commerce-orchestrator:8000/internal/evaluate \"HTTP/1.1 200 OK\"", "trace_id": "cf23b609-28d9-4b8e-bf46-49ad5809e9ac"}
+acip-checkout-api  | {"timestamp": "2026-12-02T10:07:39.082844+00:00", "level": "INFO", "logger": "checkout_api", "message": "checkout decided", "trace_id": "cf23b609-28d9-4b8e-bf46-49ad5809e9ac", "transaction_id": "txn_4ba4b518623d465a", "decision": "CHALLENGE"}
+acip-checkout-api  | INFO:     172.19.0.1:60822 - "POST /v1/checkout HTTP/1.1" 200 OK
+acip-checkout-api  | {"timestamp": "2026-12-02T10:07:40.168062+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://commerce-orchestrator:8000/internal/evaluate \"HTTP/1.1 200 OK\"", "trace_id": "00539351-e115-4a92-8aab-78f4a2863dd6"}
+acip-checkout-api  | {"timestamp": "2026-12-02T10:07:40.168618+00:00", "level": "INFO", "logger": "checkout_api", "message": "checkout decided", "trace_id": "00539351-e115-4a92-8aab-78f4a2863dd6", "transaction_id": "txn_e9213a08adfc42d8", "decision": "CHALLENGE"}
+acip-checkout-api  | INFO:     172.19.0.1:60822 - "POST /v1/checkout HTTP/1.1" 200 OK

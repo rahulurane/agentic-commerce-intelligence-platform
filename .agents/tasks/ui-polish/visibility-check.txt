@@ -1,0 +1,34 @@
+First-screen visibility check (Playwright, headless Chromium, live stack, Vite dev server :5173), after the Part 2 review fixes.
+For each run, asserts without scrolling (scrollY==0): the decision banner (.outcome), the why-summary (.why), the gauge, all six agent cards
+(li.agent-card) and ALL FIVE Data tab labels (role=tab) lie fully inside the initial viewport (bottom <= viewport height), and no agent rationale is
+clamped/truncated (scrollHeight <= clientHeight). Scenarios: approve, challenge, fraud, policy, reroute; 1440x900 and 1920x1080; light and dark.
+PRESENT lines are presentation mode (challenge and fraud runs). 768px single column is captured but not asserted.
+PASS  approve 1440x900 light  viewport_h=900 outcome_bottom=290 why_bottom=290 gauge_bottom=225 agent_cards=6 lowest_card_bottom=755 tab_labels=5 tabs_bottom=827 rationale_clamped=0
+PASS  challenge 1440x900 light  viewport_h=900 outcome_bottom=309 why_bottom=309 gauge_bottom=235 agent_cards=6 lowest_card_bottom=800 tab_labels=5 tabs_bottom=872 rationale_clamped=0
+PASS  fraud 1440x900 light  viewport_h=900 outcome_bottom=256 why_bottom=256 gauge_bottom=225 agent_cards=6 lowest_card_bottom=721 tab_labels=5 tabs_bottom=793 rationale_clamped=0
+PASS  policy 1440x900 light  viewport_h=900 outcome_bottom=240 why_bottom=240 gauge_bottom=218 agent_cards=6 lowest_card_bottom=713 tab_labels=5 tabs_bottom=785 rationale_clamped=0
+PASS  reroute 1440x900 light  viewport_h=900 outcome_bottom=290 why_bottom=290 gauge_bottom=225 agent_cards=6 lowest_card_bottom=755 tab_labels=5 tabs_bottom=827 rationale_clamped=0
+PASS  PRESENT challenge 1440x900 light  viewport_h=900 outcome_bottom=351 why_bottom=351 gauge_bottom=298 agent_cards=6 lowest_card_bottom=778 tab_labels=5 tabs_bottom=855 rationale_clamped=0
+PASS  PRESENT fraud 1440x900 light  viewport_h=900 outcome_bottom=330 why_bottom=330 gauge_bottom=305 agent_cards=6 lowest_card_bottom=729 tab_labels=5 tabs_bottom=806 rationale_clamped=0
+PASS  approve 1440x900 dark  viewport_h=900 outcome_bottom=290 why_bottom=290 gauge_bottom=225 agent_cards=6 lowest_card_bottom=755 tab_labels=5 tabs_bottom=827 rationale_clamped=0
+PASS  challenge 1440x900 dark  viewport_h=900 outcome_bottom=309 why_bottom=309 gauge_bottom=235 agent_cards=6 lowest_card_bottom=800 tab_labels=5 tabs_bottom=872 rationale_clamped=0
+PASS  fraud 1440x900 dark  viewport_h=900 outcome_bottom=256 why_bottom=256 gauge_bottom=225 agent_cards=6 lowest_card_bottom=721 tab_labels=5 tabs_bottom=793 rationale_clamped=0
+PASS  policy 1440x900 dark  viewport_h=900 outcome_bottom=240 why_bottom=240 gauge_bottom=218 agent_cards=6 lowest_card_bottom=713 tab_labels=5 tabs_bottom=785 rationale_clamped=0
+PASS  reroute 1440x900 dark  viewport_h=900 outcome_bottom=290 why_bottom=290 gauge_bottom=225 agent_cards=6 lowest_card_bottom=755 tab_labels=5 tabs_bottom=827 rationale_clamped=0
+PASS  PRESENT challenge 1440x900 dark  viewport_h=900 outcome_bottom=351 why_bottom=351 gauge_bottom=298 agent_cards=6 lowest_card_bottom=778 tab_labels=5 tabs_bottom=855 rationale_clamped=0
+PASS  PRESENT fraud 1440x900 dark  viewport_h=900 outcome_bottom=330 why_bottom=330 gauge_bottom=305 agent_cards=6 lowest_card_bottom=729 tab_labels=5 tabs_bottom=806 rationale_clamped=0
+PASS  approve 1920x1080 light  viewport_h=1080 outcome_bottom=284 why_bottom=284 gauge_bottom=229 agent_cards=6 lowest_card_bottom=766 tab_labels=5 tabs_bottom=844 rationale_clamped=0
+PASS  challenge 1920x1080 light  viewport_h=1080 outcome_bottom=284 why_bottom=284 gauge_bottom=229 agent_cards=6 lowest_card_bottom=794 tab_labels=5 tabs_bottom=872 rationale_clamped=0
+PASS  fraud 1920x1080 light  viewport_h=1080 outcome_bottom=262 why_bottom=262 gauge_bottom=237 agent_cards=6 lowest_card_bottom=744 tab_labels=5 tabs_bottom=822 rationale_clamped=0
+PASS  policy 1920x1080 light  viewport_h=1080 outcome_bottom=241 why_bottom=241 gauge_bottom=227 agent_cards=6 lowest_card_bottom=752 tab_labels=5 tabs_bottom=830 rationale_clamped=0
+PASS  reroute 1920x1080 light  viewport_h=1080 outcome_bottom=284 why_bottom=284 gauge_bottom=229 agent_cards=6 lowest_card_bottom=766 tab_labels=5 tabs_bottom=844 rationale_clamped=0
+PASS  PRESENT challenge 1920x1080 light  viewport_h=1080 outcome_bottom=386 why_bottom=386 gauge_bottom=327 agent_cards=6 lowest_card_bottom=921 tab_labels=5 tabs_bottom=1006 rationale_clamped=0
+PASS  PRESENT fraud 1920x1080 light  viewport_h=1080 outcome_bottom=340 why_bottom=340 gauge_bottom=323 agent_cards=6 lowest_card_bottom=844 tab_labels=5 tabs_bottom=929 rationale_clamped=0
+PASS  approve 1920x1080 dark  viewport_h=1080 outcome_bottom=284 why_bottom=284 gauge_bottom=229 agent_cards=6 lowest_card_bottom=766 tab_labels=5 tabs_bottom=844 rationale_clamped=0
+PASS  challenge 1920x1080 dark  viewport_h=1080 outcome_bottom=284 why_bottom=284 gauge_bottom=229 agent_cards=6 lowest_card_bottom=794 tab_labels=5 tabs_bottom=872 rationale_clamped=0
+PASS  fraud 1920x1080 dark  viewport_h=1080 outcome_bottom=262 why_bottom=262 gauge_bottom=237 agent_cards=6 lowest_card_bottom=744 tab_labels=5 tabs_bottom=822 rationale_clamped=0
+PASS  policy 1920x1080 dark  viewport_h=1080 outcome_bottom=241 why_bottom=241 gauge_bottom=227 agent_cards=6 lowest_card_bottom=752 tab_labels=5 tabs_bottom=830 rationale_clamped=0
+PASS  reroute 1920x1080 dark  viewport_h=1080 outcome_bottom=284 why_bottom=284 gauge_bottom=229 agent_cards=6 lowest_card_bottom=766 tab_labels=5 tabs_bottom=844 rationale_clamped=0
+PASS  PRESENT challenge 1920x1080 dark  viewport_h=1080 outcome_bottom=386 why_bottom=386 gauge_bottom=327 agent_cards=6 lowest_card_bottom=921 tab_labels=5 tabs_bottom=1006 rationale_clamped=0
+PASS  PRESENT fraud 1920x1080 dark  viewport_h=1080 outcome_bottom=340 why_bottom=340 gauge_bottom=323 agent_cards=6 lowest_card_bottom=844 tab_labels=5 tabs_bottom=929 rationale_clamped=0
+TOTAL fail=0

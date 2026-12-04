@@ -1,0 +1,9 @@
+NAME                PARTITIONS  REPLICAS
+agent.verdicts      1           1
+agent.verdicts.dlq  1           1
+decision.log        1           1
+decision.log.dlq    1           1
+txn.evaluate        1           1
+txn.evaluate.dlq    1           1
+txn.lifecycle       1           1
+txn.lifecycle.dlq   1           1

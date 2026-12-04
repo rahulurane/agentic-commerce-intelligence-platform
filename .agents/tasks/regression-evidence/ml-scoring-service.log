@@ -1,0 +1,25 @@
+acip-ml-scoring-service  | INFO:     Started server process [1]
+acip-ml-scoring-service  | INFO:     Waiting for application startup.
+acip-ml-scoring-service  | {"timestamp": "2026-12-02T10:07:09.353822+00:00", "level": "INFO", "logger": "ml_scoring_service.loader", "message": "models loaded", "models": ["fraud", "risk"], "degraded": false}
+acip-ml-scoring-service  | INFO:     Application startup complete.
+acip-ml-scoring-service  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+acip-ml-scoring-service  | {"timestamp": "2026-12-02T10:07:54.576570+00:00", "level": "INFO", "logger": "ml_scoring_service", "message": "score served", "trace_id": "txn_949aa06e4b524257", "model": "fraud", "model_version": "fraud-lgbm-2026.10.10", "latency_ms": 2}
+acip-ml-scoring-service  | INFO:     172.19.0.18:37816 - "POST /v1/score HTTP/1.1" 200 OK
+acip-ml-scoring-service  | {"timestamp": "2026-12-02T10:07:54.577244+00:00", "level": "INFO", "logger": "ml_scoring_service", "message": "score served", "trace_id": "txn_949aa06e4b524257", "model": "risk", "model_version": "risk-xgb-2026.10.10", "latency_ms": 2}
+acip-ml-scoring-service  | INFO:     172.19.0.13:55202 - "POST /v1/score HTTP/1.1" 200 OK
+acip-ml-scoring-service  | {"timestamp": "2026-12-02T10:07:54.613115+00:00", "level": "INFO", "logger": "ml_scoring_service", "message": "score served", "trace_id": "txn_76f7e1a84727428e", "model": "risk", "model_version": "risk-xgb-2026.10.10", "latency_ms": 1}
+acip-ml-scoring-service  | {"timestamp": "2026-12-02T10:07:54.613335+00:00", "level": "INFO", "logger": "ml_scoring_service", "message": "score served", "trace_id": "txn_76f7e1a84727428e", "model": "fraud", "model_version": "fraud-lgbm-2026.10.10", "latency_ms": 1}
+acip-ml-scoring-service  | INFO:     172.19.0.13:55218 - "POST /v1/score HTTP/1.1" 200 OK
+acip-ml-scoring-service  | INFO:     172.19.0.18:37820 - "POST /v1/score HTTP/1.1" 200 OK
+acip-ml-scoring-service  | {"timestamp": "2026-12-02T10:07:54.645631+00:00", "level": "INFO", "logger": "ml_scoring_service", "message": "score served", "trace_id": "txn_b1b5d4e66a2b4bd3", "model": "fraud", "model_version": "fraud-lgbm-2026.10.10", "latency_ms": 1}
+acip-ml-scoring-service  | INFO:     172.19.0.18:37836 - "POST /v1/score HTTP/1.1" 200 OK
+acip-ml-scoring-service  | {"timestamp": "2026-12-02T10:07:54.647342+00:00", "level": "INFO", "logger": "ml_scoring_service", "message": "score served", "trace_id": "txn_b1b5d4e66a2b4bd3", "model": "risk", "model_version": "risk-xgb-2026.10.10", "latency_ms": 3}
+acip-ml-scoring-service  | INFO:     172.19.0.13:55232 - "POST /v1/score HTTP/1.1" 200 OK
+acip-ml-scoring-service  | {"timestamp": "2026-12-02T10:07:54.674275+00:00", "level": "INFO", "logger": "ml_scoring_service", "message": "score served", "trace_id": "txn_4ba4b518623d465a", "model": "fraud", "model_version": "fraud-lgbm-2026.10.10", "latency_ms": 1}
+acip-ml-scoring-service  | INFO:     172.19.0.18:37844 - "POST /v1/score HTTP/1.1" 200 OK
+acip-ml-scoring-service  | {"timestamp": "2026-12-02T10:07:54.674801+00:00", "level": "INFO", "logger": "ml_scoring_service", "message": "score served", "trace_id": "txn_4ba4b518623d465a", "model": "risk", "model_version": "risk-xgb-2026.10.10", "latency_ms": 1}
+acip-ml-scoring-service  | INFO:     172.19.0.13:55236 - "POST /v1/score HTTP/1.1" 200 OK
+acip-ml-scoring-service  | {"timestamp": "2026-12-02T10:07:54.704151+00:00", "level": "INFO", "logger": "ml_scoring_service", "message": "score served", "trace_id": "txn_e9213a08adfc42d8", "model": "fraud", "model_version": "fraud-lgbm-2026.10.10", "latency_ms": 1}
+acip-ml-scoring-service  | INFO:     172.19.0.18:37846 - "POST /v1/score HTTP/1.1" 200 OK
+acip-ml-scoring-service  | {"timestamp": "2026-12-02T10:07:54.705156+00:00", "level": "INFO", "logger": "ml_scoring_service", "message": "score served", "trace_id": "txn_e9213a08adfc42d8", "model": "risk", "model_version": "risk-xgb-2026.10.10", "latency_ms": 1}
+acip-ml-scoring-service  | INFO:     172.19.0.13:55246 - "POST /v1/score HTTP/1.1" 200 OK

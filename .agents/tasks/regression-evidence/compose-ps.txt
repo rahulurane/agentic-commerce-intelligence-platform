@@ -1,0 +1,23 @@
+NAME                                  IMAGE                                 COMMAND                  SERVICE                          CREATED         STATUS                   PORTS
+acip-checkout-api                     acip-checkout-api                     "uvicorn checkout_ap…"   checkout-api                     5 minutes ago   Up 5 minutes             0.0.0.0:8080->8000/tcp
+acip-checkout-personalization-agent   acip-checkout-personalization-agent   "uvicorn checkout_pe…"   checkout-personalization-agent   5 minutes ago   Up 5 minutes             8000/tcp
+acip-commerce-orchestrator            acip-commerce-orchestrator            "uvicorn commerce_or…"   commerce-orchestrator            5 minutes ago   Up 5 minutes             8000/tcp
+acip-decision-engine                  acip-decision-engine                  "uvicorn decision_en…"   decision-engine                  5 minutes ago   Up 5 minutes             8000/tcp
+acip-demo-ui                          acip-demo-ui                          "/docker-entrypoint.…"   demo-ui                          5 minutes ago   Up 5 minutes             0.0.0.0:8090->80/tcp
+acip-fraud-agent                      acip-fraud-agent                      "uvicorn fraud_agent…"   fraud-agent                      5 minutes ago   Up 5 minutes             8000/tcp
+acip-grafana                          grafana/grafana:11.3.0                "/run.sh"                grafana                          6 weeks ago     Up 5 minutes             0.0.0.0:3000->3000/tcp
+acip-graph-projector                  acip-graph-projector                  "uvicorn graph_proje…"   graph-projector                  5 minutes ago   Up 5 minutes             8000/tcp
+acip-jaeger                           jaegertracing/all-in-one:1.62.0       "/go/bin/all-in-one-…"   jaeger                           6 weeks ago     Up 5 minutes             4318/tcp, 5775/udp, 5778/tcp, 9411/tcp, 14250/tcp, 0.0.0.0:4317->4317/tcp, 0.0.0.0:16686->16686/tcp, 14268/tcp, 6831-6832/udp
+acip-llm-gateway                      acip-llm-gateway                      "uvicorn llm_gateway…"   llm-gateway                      5 minutes ago   Up 5 minutes             8000/tcp
+acip-merchant-agent                   acip-merchant-agent                   "uvicorn merchant_ag…"   merchant-agent                   5 minutes ago   Up 5 minutes             8000/tcp
+acip-ml-scoring-service               acip-ml-scoring-service               "uvicorn ml_scoring_…"   ml-scoring-service               5 minutes ago   Up 5 minutes             8000/tcp
+acip-neo4j                            neo4j:5                               "tini -g -- /startup…"   neo4j                            6 weeks ago     Up 5 minutes (healthy)   0.0.0.0:7474->7474/tcp, 7473/tcp, 0.0.0.0:7687->7687/tcp
+acip-payment-processor-sim            acip-payment-processor-sim            "uvicorn payment_pro…"   payment-processor-sim            5 minutes ago   Up 5 minutes             8000/tcp
+acip-policy-agent                     acip-policy-agent                     "uvicorn policy_agen…"   policy-agent                     5 minutes ago   Up 5 minutes             8000/tcp
+acip-postgres                         postgres:16                           "docker-entrypoint.s…"   postgres                         6 weeks ago     Up 5 minutes (healthy)   0.0.0.0:5432->5432/tcp
+acip-prometheus                       prom/prometheus:v2.55.1               "/bin/prometheus --c…"   prometheus                       6 weeks ago     Up 5 minutes             0.0.0.0:9090->9090/tcp
+acip-redis                            redis:7                               "docker-entrypoint.s…"   redis                            6 weeks ago     Up 5 minutes (healthy)   0.0.0.0:6379->6379/tcp
+acip-redpanda                         redpandadata/redpanda:v24.2.7         "/entrypoint.sh redp…"   redpanda                         6 weeks ago     Up 5 minutes (healthy)   8081-8082/tcp, 9092/tcp, 9644/tcp, 0.0.0.0:19092->19092/tcp
+acip-representation-service           acip-representation-service           "uvicorn representat…"   representation-service           5 minutes ago   Up 5 minutes             8000/tcp
+acip-risk-agent                       acip-risk-agent                       "uvicorn risk_agent.…"   risk-agent                       5 minutes ago   Up 5 minutes             8000/tcp
+acip-routing-agent                    acip-routing-agent                    "uvicorn routing_age…"   routing-agent                    5 minutes ago   Up 5 minutes             8000/tcp

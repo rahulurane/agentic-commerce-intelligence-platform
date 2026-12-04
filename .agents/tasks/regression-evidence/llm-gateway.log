@@ -1,0 +1,64 @@
+acip-llm-gateway  | INFO:     Started server process [1]
+acip-llm-gateway  | INFO:     Waiting for application startup.
+acip-llm-gateway  | INFO:     Application startup complete.
+acip-llm-gateway  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.565879+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "2f34a064-9214-4dcd-b725-ff3985bfef7f", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.16:47592 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.566748+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "2f34a064-9214-4dcd-b725-ff3985bfef7f", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.17:58292 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.567335+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "2f34a064-9214-4dcd-b725-ff3985bfef7f", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.15:51738 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.567619+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "2f34a064-9214-4dcd-b725-ff3985bfef7f", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.19:36234 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.585058+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "73937484-8623-492c-983f-646b1e2c07d6", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.16:47600 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.585330+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "73937484-8623-492c-983f-646b1e2c07d6", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.17:58294 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.586093+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "73937484-8623-492c-983f-646b1e2c07d6", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.19:36246 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.593233+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "2f34a064-9214-4dcd-b725-ff3985bfef7f", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.18:45666 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.593500+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "2f34a064-9214-4dcd-b725-ff3985bfef7f", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.13:49302 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.602652+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "31c2cb49-2e2e-4784-a4cd-47e951a7ce27", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.17:58296 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.603256+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "31c2cb49-2e2e-4784-a4cd-47e951a7ce27", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.19:36256 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.603986+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "31c2cb49-2e2e-4784-a4cd-47e951a7ce27", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.16:47604 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.619054+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "cf23b609-28d9-4b8e-bf46-49ad5809e9ac", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.17:58304 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.619297+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "cf23b609-28d9-4b8e-bf46-49ad5809e9ac", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.19:36264 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.619883+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "cf23b609-28d9-4b8e-bf46-49ad5809e9ac", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.16:47614 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.629053+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "73937484-8623-492c-983f-646b1e2c07d6", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.13:49306 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.629284+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "73937484-8623-492c-983f-646b1e2c07d6", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.18:45668 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.635538+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "00539351-e115-4a92-8aab-78f4a2863dd6", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.16:47624 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.635751+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "00539351-e115-4a92-8aab-78f4a2863dd6", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.19:36270 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.635870+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "00539351-e115-4a92-8aab-78f4a2863dd6", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.17:58308 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.658269+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "31c2cb49-2e2e-4784-a4cd-47e951a7ce27", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.18:45682 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | INFO:     172.19.0.13:49318 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.659268+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "31c2cb49-2e2e-4784-a4cd-47e951a7ce27", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.689371+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "cf23b609-28d9-4b8e-bf46-49ad5809e9ac", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.13:49324 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.689585+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "cf23b609-28d9-4b8e-bf46-49ad5809e9ac", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.18:45686 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.716438+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "00539351-e115-4a92-8aab-78f4a2863dd6", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.18:45698 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:54.717674+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "00539351-e115-4a92-8aab-78f4a2863dd6", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.13:49336 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:55.601036+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "73937484-8623-492c-983f-646b1e2c07d6", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.15:51748 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:55.620759+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "31c2cb49-2e2e-4784-a4cd-47e951a7ce27", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.15:51760 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:55.635493+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "cf23b609-28d9-4b8e-bf46-49ad5809e9ac", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.15:51772 - "POST /v1/complete HTTP/1.1" 200 OK
+acip-llm-gateway  | {"timestamp": "2026-12-02T10:07:55.648975+00:00", "level": "INFO", "logger": "llm_gateway", "message": "completion served", "trace_id": "00539351-e115-4a92-8aab-78f4a2863dd6", "provider": "mock", "model": "gemini-1.5-pro", "latency_ms": 0}
+acip-llm-gateway  | INFO:     172.19.0.15:51782 - "POST /v1/complete HTTP/1.1" 200 OK
