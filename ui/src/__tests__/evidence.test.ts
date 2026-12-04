@@ -13,7 +13,7 @@ describe("describeEvidence", () => {
     });
     expect(v.label).toBe("Customer chargebacks");
     expect(v.display).toBe("0");
-    expect(v.effect).toBe("lowers the score");
+    expect(v.effect).toBe("lowers risk");
     expect(v.tip).toContain("Model contribution -1.36");
     expect(v.tip).toContain("not the input's own value");
   });

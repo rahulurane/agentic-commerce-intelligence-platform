@@ -63,9 +63,11 @@ export function describeEvidence(agent: string, item: EvidenceItem): EvidenceVie
   switch (kind) {
     case "contribution": {
       const up = value > 0;
-      const effect = value === 0 ? "no effect" : up ? "raises the score" : "lowers the score";
+      const effect = value === 0 ? "no effect" : up ? "raises risk" : "lowers risk";
       const tip = `Model contribution ${contributionText(value)} (log-odds): ${
-        value === 0 ? "this input did not move the score" : `this input ${effect}`
+        value === 0
+          ? "this input did not move the score"
+          : `this input ${up ? "raises" : "lowers"} the risk score`
       }. It is how much the model leaned on this input, not the input's own value.`;
       if (item.raw_value != null) {
         return { label, display: num(item.raw_value), effect, tip };

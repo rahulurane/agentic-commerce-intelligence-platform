@@ -708,3 +708,22 @@ html:has(.app--present) {
 .why .card__head {
   margin-bottom: var(--space-1);
 }
+
+/* Presentation mode on a short projector screen (about 900px tall): drop the explanatory
+   badge rows and section title so the Data tabs stay on the first screen. The same
+   information remains in the card tooltips, the Help drawer and the Data tabs. */
+@media (max-height: 1000px) {
+  html:has(.app--present) {
+    font-size: 15px;
+  }
+  .app--present .agent-card__badges,
+  .app--present .agents-section__head h2 {
+    display: none;
+  }
+  .app--present .agents-section__head {
+    margin-bottom: var(--space-1);
+  }
+  .app--present .present-launcher .scenario-card__head h3 {
+    font-size: var(--text-sm);
+  }
+}

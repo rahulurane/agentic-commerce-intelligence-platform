@@ -19,10 +19,10 @@ from acip_common.schemas import SharedRepresentation
 
 # Friendly names for the model features / signals that appear as evidence.
 _LABELS: dict[str, str] = {
-    "amount_zscore": "the amount versus this customer's usual spend",
+    "amount_zscore": "amount vs. usual spend",
     "velocity_1h": "transactions in the last hour",
-    "method_age_days": "age of the payment method (days)",
-    "geo_mismatch": "a mismatch between home and transaction geography",
+    "method_age_days": "payment method age in days",
+    "geo_mismatch": "geography mismatch",
     "shared_device_ring_size": "customers sharing this device",
     "customer_txn_count_30d": "transactions in the last 30 days",
     "customer_chargeback_count": "chargebacks on record",
@@ -38,20 +38,23 @@ def _num(value: float) -> str:
 
 def _risk(score: float, hint: str, evidence: Sequence[dict[str, Any]], settings: Settings) -> str:
     level = {"APPROVE": "low", "CHALLENGE": "elevated", "DECLINE": "high"}.get(hint, "scored")
+    # Only the two inputs that moved the score most (non-zero contributions), so the
+    # sentence stays short and never claims a direction for an input that had no effect.
+    movers = sorted(
+        (r for r in evidence if r.get("raw_value") is not None and float(r.get("value", 0.0)) != 0),
+        key=lambda r: abs(float(r.get("value", 0.0))),
+        reverse=True,
+    )[:2]
     drivers: list[str] = []
-    for row in evidence:
+    for row in movers:
         signal = str(row.get("signal", ""))
         label = _LABELS.get(signal, signal.replace("_", " "))
-        raw = row.get("raw_value")
-        value = float(row.get("value", 0.0))
-        if raw is None:
-            continue
-        direction = "pushes score up" if value > 0 else "pushes score down"
-        drivers.append(f"{label}: {_num(float(raw))} ({direction})")
+        direction = "raises" if float(row.get("value", 0.0)) > 0 else "lowers"
+        drivers.append(f"{label} {_num(float(row['raw_value']))} {direction} it")
     head = f"Risk score {score:.2f} ({level} risk; approve up to {settings.approve_max:.2f}"
     head += f", decline above {settings.challenge_max:.2f})"
     if drivers:
-        return f"{head}. Main drivers: {'; '.join(drivers)}."
+        return f"{head}. Biggest drivers: {'; '.join(drivers)}."
     return f"{head}."
 
 
@@ -97,10 +100,7 @@ def _routing(evidence: Sequence[dict[str, Any]], rep: SharedRepresentation) -> s
     chosen = str(evidence[0].get("signal"))
     if len(parts) == 1:
         return f"Only {parts[0]} is available, so it is the chosen route."
-    return (
-        f"Chose {chosen} as the best route. Route scores (success, cost, latency): "
-        f"{'; '.join(parts)}."
-    )
+    return f"Chose {chosen} as the best route. Scores: {'; '.join(parts[:2])}."
 
 
 def _policy(

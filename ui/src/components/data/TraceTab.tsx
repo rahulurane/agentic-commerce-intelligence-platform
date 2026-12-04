@@ -77,7 +77,13 @@ export default function TraceTab({ explain, loading, error, onRetry }: Props) {
               <tr key={v.agent}>
                 <th scope="row">{agentInfo(v.agent)?.name ?? v.agent}</th>
                 <td>{formatScore(v.score)}</td>
-                <td>{v.hint ? decisionLabel(v.hint) : "n/a"}</td>
+                <td>
+                  {v.hint
+                    ? v.hint.toUpperCase() === "ROUTE"
+                      ? "ROUTE"
+                      : decisionLabel(v.hint)
+                    : "n/a"}
+                </td>
               </tr>
             ))}
           </tbody>

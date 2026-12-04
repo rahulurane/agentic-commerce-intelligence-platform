@@ -91,14 +91,33 @@ def test_risk_drivers_use_raw_values_and_direction() -> None:
         ],
     )
     assert "Risk score 0.12 (low risk" in text
-    assert "chargebacks on record: 0 (pushes score down)" in text
-    assert "1.50 (pushes score up)" in text
+    assert "chargebacks on record 0 lowers it" in text
+    assert "1.50 raises it" in text
     assert "-1.36" not in text
+    assert "Biggest drivers" in text
+
+
+def test_risk_keeps_only_two_biggest_and_skips_zero_contribution() -> None:
+    text = _text(
+        "risk",
+        0.4,
+        "CHALLENGE",
+        [
+            _ev("amount_zscore", 0.1, kind="contribution", raw_value=1.0),
+            _ev("velocity_1h", 0.9, kind="contribution", raw_value=7.0),
+            _ev("method_age_days", -0.5, kind="contribution", raw_value=3.0),
+            _ev("geo_mismatch", 0.0, kind="contribution", raw_value=0.0),
+        ],
+    )
+    assert "transactions in the last hour 7 raises it" in text
+    assert "payment method age in days 3 lowers it" in text
+    assert "usual spend" not in text
+    assert "geography" not in text
 
 
 def test_risk_without_raw_values_makes_no_driver_claims() -> None:
     text = _text("risk", 0.5, "CHALLENGE", [_ev("amount_zscore", 0.4)])
-    assert "Main drivers" not in text
+    assert "Biggest drivers" not in text
     assert "elevated" in text
 
 

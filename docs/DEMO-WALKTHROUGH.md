@@ -200,7 +200,7 @@ thin React front end over the same `checkout-api`:
 - A **custom checkout** form and a **recent transactions** list (with click-through to
   re-inspect) round it out.
 - Evidence numbers are explained: a risk row shows the raw input (for example
-  "Customer chargebacks 0") and the effect on the score ("lowers the score"); the
+  "Customer chargebacks 0") and the effect on the score ("lowers risk"); the
   model contribution is in the tooltip. The first-run screen shows the architecture and
   what each scenario demonstrates.
 

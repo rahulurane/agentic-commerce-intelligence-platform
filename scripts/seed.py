@@ -143,13 +143,15 @@ def seed_neo4j(settings: Settings) -> None:
                 session.run(
                     """
                     MERGE (c:Customer {id: $customer_id})
-                      SET c.risk_tier = $risk_tier, c.home_geo = $home_geo
+                      SET c.risk_tier = $risk_tier, c.home_geo = $home_geo,
+                          c.chargeback_count = $chargeback_count
                     MERGE (d:Device {id: $device_id})
                     MERGE (d)-[:LINKED_TO]->(c)
                     """,
                     customer_id=scenario.customer_id,
                     risk_tier=scenario.risk_tier,
                     home_geo=scenario.home_geo,
+                    chargeback_count=scenario.chargeback_count,
                     device_id=scenario.device_id,
                 )
                 # Materialize a genuine shared-device ring: link ``ring_size`` distinct

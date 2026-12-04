@@ -87,7 +87,7 @@ describe("AgentCards", () => {
     expect(risk.getByText("Risk score 0.10 (low risk).")).toBeInTheDocument();
     expect(risk.getByText(/Auto-generated \(offline mode\)/)).toBeInTheDocument();
     expect(risk.getByText("Customer chargebacks")).toBeInTheDocument();
-    expect(risk.getByText("lowers the score")).toBeInTheDocument();
+    expect(risk.getByText("lowers risk")).toBeInTheDocument();
     // The model contribution is explained in the tooltip, never shown as the count.
     expect(risk.queryByText(/-1\.36/)).toBeNull();
     expect(risk.getByText("Customer chargebacks").closest("li")).toHaveAttribute(
@@ -97,6 +97,22 @@ describe("AgentCards", () => {
     expect(within(cardFor("Fraud")).queryByText(/Auto-generated/)).toBeNull();
   });
 
+  it("shows one evidence chip plus a short '+N more' chip", () => {
+    const ev = (signal: string) => ({ signal, value: 0.5, kind: "contribution", raw_value: 2 });
+    const verdicts: AgentVerdict[] = [
+      {
+        agent: "risk",
+        score: 0.1,
+        hint: "APPROVE",
+        evidence: [ev("velocity_1h"), ev("amount_zscore"), ev("geo_mismatch")],
+      },
+    ];
+    render(<AgentCards verdicts={verdicts} phase="complete" />);
+    const risk = within(cardFor("Risk"));
+    expect(risk.getByText("Transactions in the last hour")).toBeInTheDocument();
+    expect(risk.queryByText("Amount vs. usual spend")).toBeNull();
+    expect(risk.getByText("+2 more")).toBeInTheDocument();
+  });
   it("does not label a real LLM rationale as auto-generated", () => {
     const verdicts: AgentVerdict[] = [
       {

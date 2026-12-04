@@ -26,7 +26,7 @@ const STATE_LABEL: Record<AgentCardState, string> = {
 };
 
 /** Evidence chips shown on the card; the rest are in the Verdicts data tab. */
-const MAX_CHIPS = 2;
+const MAX_CHIPS = 1;
 
 interface Props {
   info: AgentInfo;
@@ -144,8 +144,11 @@ export default function AgentCard({ info, state, verdict, driver }: Props) {
                 </li>
               ))}
               {views.length > MAX_CHIPS && (
-                <li className="chip chip--more">
-                  +{views.length - MAX_CHIPS} more in Verdicts tab
+                <li
+                  className="chip chip--more"
+                  title="All evidence rows are in the Agent verdicts data tab"
+                >
+                  +{views.length - MAX_CHIPS} more
                 </li>
               )}
             </ul>
